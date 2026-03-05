@@ -47,6 +47,7 @@ services:
       - DATABASE_URL=postgresql://postgres:password@postgres:5432/vocaloid_index?sslmode=disable
       - REDIS_URL=redis://redis:6379
       - FRONTEND_URL=http://lkyo.top:8080
+      - GITHUB_CALLBACK_URL=http://lkyo.top:8080/api/auth/github/callback
     ports:
       - "3000:3000"
     # 推送镜像时，生产环境通常不需要本地 volumes 挂载
