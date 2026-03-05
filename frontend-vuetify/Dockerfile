@@ -9,7 +9,7 @@ COPY tsconfig*.json ./
 COPY vite.config.ts ./
 
 # 安装依赖
-RUN npm ci
+RUN npm i
 
 # 复制源代码
 COPY . .
