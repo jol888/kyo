@@ -26,7 +26,7 @@
               variant="outlined" prepend-inner-icon="mdi-github" :rules="[githubUrlRule]" class="mb-4" />
 
             <!-- GitHub主分支 -->
-            <v-text-field v-model="form.github_branch" label="GitHub主分支" placeholder="例如：main" variant="outlined"
+            <v-text-field v-model="form.github_branch" label="GitHub主分支" value="main" placeholder="例如：main" variant="outlined"
               :rules="[requiredRule]" class="mb-4" />
 
             <v-checkbox label="公开项目" v-model="form.is_public"></v-checkbox>
@@ -80,7 +80,8 @@ const github_url = ref('')
 const isSubmitting = ref(false)
 const repo_error = ref('')
 
-if (route.query.edit) {
+// 编辑模式
+if (route.query.edit) { 
   const projectId = route.query.edit as string
   // 加载项目数据
   const project = await projectApi.getProjectById(projectId).then(res => res.data)
@@ -118,7 +119,7 @@ const handleSubmit = async () => {
   isSubmitting.value = true
 
   try {
-    const result = await (await projectApi.validateRepository(github_owner.value, github_repo.value)).data
+    const result = await projectApi.validateRepository(github_owner.value, github_repo.value).then(res => res.data)
     const {
       validation,
       repository
@@ -142,11 +143,11 @@ const handleSubmit = async () => {
       错误信息：${errors.join(', ')}
       警告信息：${warnings.join(', ')}
       仓库存在？${repositoryExists ? '是' : '否'}
-      是否包含Vocaloid YAML文件？${hasVocaloidYAML ? '是' : '否'}
-      是否包含Release信息？${hasReleases ? '是' : '否'}
-      是否包含模型文件？${hasModelAsset ? '是' : '否'}
-      是否包含音频文件？${hasAudioAsset ? '是' : '否'}
-      是否包含头像文件？${hasAvatar ? '是' : '否'}`
+      包含Vocaloid YAML文件？${hasVocaloidYAML ? '是' : '否'}
+      包含Release信息？${hasReleases ? '是' : '否'}
+      包含模型文件？${hasModelAsset ? '是' : '否'}
+      包含音频文件？${hasAudioAsset ? '是' : '否'}
+      包含头像文件？${hasAvatar ? '是' : '否'}`
     }
   } catch (error) {
     showError('GitHub仓库验证失败，请检查网络')

@@ -56,55 +56,7 @@
             </vue-markdown>
           </div>
 
-          <!-- 功能特性 -->
-          <!-- <div class="content-section mb-6">
-            <h2 class="text-h5 font-weight-bold mb-4">功能特性</h2>
-            <v-list class="surface" density="compact">
-              <v-list-item v-for="feature in features" :key="feature">
-                <template v-slot:prepend>
-                  <v-icon icon="mdi-check-circle" color="success" size="18" />
-                </template>
-                <v-list-item-title class="text-body-2">
-                  {{ feature }}
-                </v-list-item-title>
-              </v-list-item>
-            </v-list>
-          </div> -->
-
-          <!-- 版本历史 -->
-          <div class="content-section mb-6" v-if="allVersions.length > 0">
-            <h2 class="text-h5 font-weight-bold mb-4">版本历史</h2>
-            <div class="version-history">
-              <div v-for="version in allVersions" :key="version.id" class="version-item">
-                <div class="d-flex justify-space-between align-center mb-2">
-                  <div>
-                    <h3 class="text-h6 font-weight-bold mb-1">{{ version.tag_name }}</h3>
-                    <p class="text-caption text-surface-variant mb-1">{{ version.release_name }}</p>
-                    <p class="text-caption text-surface-variant">
-                      {{ formatVersionDate(version.published_at) }}
-                    </p>
-                  </div>
-                  <div class="text-right">
-                    <div class="text-body-1 font-weight-bold mb-1">
-                      {{ formatFileSize(version.model_asset_size) }}
-                    </div>
-                    <v-btn size="small" variant="outlined" color="primary" @click.stop="downloadVersion(version)">
-                      <v-icon icon="mdi-download" size="16" class="mr-1" />
-                      下载
-                    </v-btn>
-                  </div>
-                </div>
-
-                <!-- 发布说明（如果有） -->
-                <div v-if="version.release_notes" class="release-notes mt-3 pt-3 border-t">
-                  <div class="text-caption text-surface-variant mb-2">发布说明：</div>
-                  <div class="text-body-2">
-                    {{ version.release_notes.replace(/^## .*\n/, '').substring(0, 150) }}...
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          
         </v-col>
 
         <!-- 右侧：核心功能和项目信息 -->
@@ -237,6 +189,41 @@
               </div>
             </div>
           </div>
+
+          <!-- 版本历史 -->
+          <div class="content-section mb-6" v-if="allVersions.length > 0">
+            <h2 class="text-h5 font-weight-bold mb-4">版本历史</h2>
+            <div class="version-history">
+              <div v-for="version in allVersions" :key="version.id" class="version-item">
+                <div class="d-flex justify-space-between align-center mb-2">
+                  <div>
+                    <h3 class="text-h6 font-weight-bold mb-1">{{ version.tag_name }}</h3>
+                    <p class="text-caption text-surface-variant mb-1">{{ version.release_name }}</p>
+                    <p class="text-caption text-surface-variant">
+                      {{ formatVersionDate(version.published_at) }}
+                    </p>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-body-1 font-weight-bold mb-1">
+                      {{ formatFileSize(version.model_asset_size) }}
+                    </div>
+                    <v-btn size="small" variant="outlined" color="primary" @click.stop="downloadVersion(version)">
+                      <v-icon icon="mdi-download" size="16" class="mr-1" />
+                      下载
+                    </v-btn>
+                  </div>
+                </div>
+
+                <!-- 发布说明（如果有） -->
+                <div v-if="version.release_notes" class="release-notes mt-3 pt-3 border-t">
+                  <div class="text-caption text-surface-variant mb-2">发布说明：</div>
+                  <div class="text-body-2">
+                    {{ version.release_notes.replace(/^## .*\n/, '').substring(0, 150) }}...
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </v-col>
       </v-row>
     </v-container>
@@ -258,157 +245,17 @@ const route = useRoute()
 const { showSuccess } = useUi()
 
 // 项目数据
-const data = ref<ProjectDetailResponse>({
-  "project": {
-    "id": "567bbb8e-f346-4b7c-8f43-c52a3acbe5a1",
-    "user_id": "e8ebd5ff-121b-4cbf-955a-8cbdff72cbf2",
-    "name": "正在获取",
-    "description": "11",
-    "github_owner": "jol888",
-    "github_repo": "test_utau",
-    "github_branch": "main",
-    "vocaloid_yaml": {
-      "name": "祐雪",
-      "tags": ["清澈音色", "高音稳定", "情感丰富", "多语种支持"],
-      "links": {
-        "tutorial": "https://docs.star-voice.com/tutorial",
-        "community": "https://discord.gg/starvoice",
-        "demo_video": "https://www.bilibili.com/video/BV1xxx",
-        "documentation": "https://docs.star-voice.com"
-      },
-      "notes": "## 使用提示：\n\n1. 建议使用C6以下的音域以获得最佳效果\n2. 情感参数调整范围：0.0-1.0\n3. 最新更新修复了某些辅音发音问题\n\n## 技术支持：\n如有问题请在GitHub提交Issue.\n",
-      "style": ["流行", "古风", "电子", "动漫"],
-      "gender": "female",
-      "source": "xhze_",
-      "contact": { "email": "xhzeww@gmail.com" },
-      "creator": "星辰音乐工作室",
-      "license": {
-        "type": "CC-BY-NC-SA-4.0",
-        "terms": "# 星语声库使用协议\n\n1. **非商业使用**：可自由用于非商业目的的音乐创作和分享\n2. **署名要求**：使用时必须注明\"声源：星语 by 星辰音乐工作室\"\n3. **相同方式共享**：基于本声库的二次创作需采用相同协议分享\n4. **禁止行为**：禁止用于政治、暴力、色情等违法或不道德内容\n\n完整协议请访问：https://star-voice.com/license\n",
-        "share_alike": true,
-        "commercial_allowed": false,
-        "attribution_required": true,
-        "modifications_allowed": true
-      },
-      "summary": "祐雪是一个不存在的虚拟歌姬，用来演示配置文件的写法。",
-      "version": "1.2.3-beta",
-      "languages": ["zh-CN", "zh-TW", "en-US", "ja-JP"],
-      "vocab_type": "歌唱+语音合成",
-      "description": "# 祐雪声库详细介绍\n\n**祐雪**是一个不存在的虚拟歌姬，基于专业歌手\"xhze_\"的声音样本训练而成。\n\n## 主要特点：\n- **音色清澈**：具有甜美清澈的滚木音色，适合多种音乐风格\n- **表现力丰富**：不支持情感参数调节，也不能实现细腻的情感表达\n- **高音稳定**：在高音区保持与低音一致的稳定性和延展性\n\n## 适用场景：\n- 流行歌曲制作\n- 古风音乐创作\n- 游戏/动漫配乐\n- 内容创作配乐\n",
-      "contributors": ["李乐", "王音", "张韵", "陈律"],
-      "release_date": "2024-03-15",
-      "requirements": {
-        "hardware": "建议使用16GB以上内存，NVIDIA GTX 1060以上显卡",
-        "software": ["DiffSinger", "OpenUTAU", "ACE Studio"],
-        "dependencies": ["torch>=1.12.0", "numpy>=1.21.0", "librosa>=0.9.0"]
-      },
-      "acknowledgements": [
-        "感谢声源提供者 xhze_ 老师的专业录音",
-        "感谢开源社区提供的训练工具",
-        "感谢所有测试用户的反馈与建议"
-      ],
-      "technical_details": {
-        "format": "pth",
-        "bit_depth": 24,
-        "framework": "PyTorch",
-        "parameters": 50000000,
-        "sample_rate": 44100,
-        "training_data": "使用超过0小时的纯净人声数据训练，包含多种风格和语言。\n数据经过严格的降噪和均衡处理，确保音质一致性。\n"
-      }
-    },
-    "is_public": true,
-    "is_archived": false,
-    "last_indexed_at": "2026-02-05T10:02:22.404Z",
-    "indexing_status": "success",
-    "indexing_error": null,
-    "view_count": 2,
-    "like_count": 0,
-    "created_at": "2026-02-05T10:02:22.405Z",
-    "updated_at": "2026-02-05T10:15:10.782Z",
-    "creator_username": "jol888",
-    "creator_avatar": "https://avatars.githubusercontent.com/u/50256997?v=4",
-    "favorite_count": 0,
-    "version_count": 1,
-    "is_favorite": false
-  },
-  "latest_version": {
-    "id": "696c6bd6-0d18-4d9c-bd67-12fdc0ad34bd",
-    "project_id": "567bbb8e-f346-4b7c-8f43-c52a3acbe5a1",
-    "tag_name": "v0.0.0",
-    "release_name": "0.0.0",
-    "release_notes": null,
-    "release_url": "https://github.com/jol888/test_utau/releases/tag/v0.0.0",
-    "published_at": "2026-02-04T05:54:55.000Z",
-    "assets": [
-      {
-        "id": 350420728,
-        "name": "12.-.flac",
-        "size": 34335953,
-        "content_type": "audio/flac",
-        "download_count": 0,
-        "browser_download_url": "https://github.com/jol888/test_utau/releases/download/v0.0.0/12.-.flac"
-      },
-      {
-        "id": 350420883,
-        "name": "OpenUtau-linux-x64.zip",
-        "size": 97610140,
-        "content_type": "application/zip",
-        "download_count": 0,
-        "browser_download_url": "https://github.com/jol888/test_utau/releases/download/v0.0.0/OpenUtau-linux-x64.zip"
-      }
-    ],
-    "model_asset_name": "OpenUtau-linux-x64.zip",
-    "model_asset_url": "https://github.com/jol888/test_utau/releases/download/v0.0.0/OpenUtau-linux-x64.zip",
-    "model_asset_size": 97610140,
-    "audio_asset_name": "12.-.flac",
-    "audio_asset_url": "https://github.com/jol888/test_utau/releases/download/v0.0.0/12.-.flac",
-    "audio_asset_size": 34335953,
-    "avatar_asset_url": null,
-    "readme_content": "# test_utau\ngithub discription\n",
-    "created_at": "2026-02-05T10:02:22.425Z",
-    "updated_at": "2026-02-05T10:02:22.425Z"
-  },
-  "tags": [
-    {
-      "id": "11c57ece-c000-4e6e-8b55-e18cbd55a1a2",
-      "name": "清澈音色",
-      "description": "Tag for 清澈音色",
-      "color": "#6B7280",
-      "created_at": "2026-02-05T09:54:15.160Z"
-    },
-    {
-      "id": "7132f191-a188-4f02-831e-e4e0a7384be8",
-      "name": "高音稳定",
-      "description": "Tag for 高音稳定",
-      "color": "#6B7280",
-      "created_at": "2026-02-05T09:54:15.181Z"
-    },
-    {
-      "id": "a572f1da-c7b3-494b-bde7-6a8fc41a9a1d",
-      "name": "情感丰富",
-      "description": "Tag for 情感丰富",
-      "color": "#6B7280",
-      "created_at": "2026-02-05T09:54:15.196Z"
-    },
-    {
-      "id": "6b467ed1-dc09-4a90-a8a6-bb0fcb7460cb",
-      "name": "多语种支持",
-      "description": "Tag for 多语种支持",
-      "color": "#6B7280",
-      "created_at": "2026-02-05T09:54:15.212Z"
-    }
-  ]
-})
+const data = ref<ProjectDetailResponse>({} as any)
 
 // 版本数据（模拟后端API返回）
-const versions = ref<Version[]>([{"id":"696c6bd6-0d18-4d9c-bd67-12fdc0ad34bd","project_id":"567bbb8e-f346-4b7c-8f43-c52a3acbe5a1","tag_name":"v0.0.0","release_name":"0.0.0","release_notes":null,"release_url":"https://github.com/jol888/test_utau/releases/tag/v0.0.0","published_at":"2026-02-04T05:54:55.000Z","assets":[{"id":350420728,"name":"12.-.flac","size":34335953,"content_type":"audio/flac","download_count":0,"browser_download_url":"https://github.com/jol888/test_utau/releases/download/v0.0.0/12.-.flac"},{"id":350420883,"name":"OpenUtau-linux-x64.zip","size":97610140,"content_type":"application/zip","download_count":0,"browser_download_url":"https://github.com/jol888/test_utau/releases/download/v0.0.0/OpenUtau-linux-x64.zip"}],"model_asset_name":"OpenUtau-linux-x64.zip","model_asset_url":"https://github.com/jol888/test_utau/releases/download/v0.0.0/OpenUtau-linux-x64.zip","model_asset_size":97610140,"audio_asset_name":"12.-.flac","audio_asset_url":"https://github.com/jol888/test_utau/releases/download/v0.0.0/12.-.flac","audio_asset_size":34335953,"avatar_asset_url":null,"readme_content":"# test_utau\ngithub discription\n","created_at":"2026-02-05T10:02:22.425Z","updated_at":"2026-02-05T10:02:22.425Z"}])
+const versions = ref<Version[]>([] as any)
+if (typeof route.params.id !== 'string') {
+  route.params.id = String(route.params.id[0])
+}
 
-if (typeof route.params.id === 'string') {
-  data.value = await projectApi.getProjectById(route.params.id).then(res => res.data)
-}
-else {
-  data.value = await projectApi.getProjectById(route.params.id[0]).then(res => res.data)
-}
+data.value = await projectApi.getProjectById(route.params.id).then(res => res.data)
+versions.value = await projectApi.getProjectVersions(route.params.id).then(res => res.data.versions)
+
 
 // 音频播放器状态
 const audioPlayer = ref<HTMLAudioElement | null>(null)

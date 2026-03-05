@@ -54,23 +54,27 @@ export const useAuthStore = defineStore('auth', () => {
       console.log('initUser: No token available')
       return null
     }
-    
+
     console.log('initUser: Initializing user with token:', token.value.substring(0, 20) + '...')
-    
+
     try {
       const response = await authApi.getCurrentUser()
       console.log('initUser: User data received:', response.data)
-      user.value = response.data.user
-      
+      const user = {
+        ...response.data.user,
+        avatar_url: response.data.user.avatar_url ?? '' // 如果是 null 则转为空字符串
+      } as User;
+
+
       // 保存用户信息到localStorage
-      localStorage.setItem('user', JSON.stringify(response.data.user))
-      console.log('initUser: User saved to localStorage:', user.value?.username)
-      
-      return response.data.user
+      localStorage.setItem('user', JSON.stringify(user))
+      console.log('initUser: User saved to localStorage:', user.username)
+
+      return user
     } catch (error: any) {
       console.error('initUser: Failed to initialize user:', error)
       console.error('initUser: Error details - status:', error.status, 'message:', error.message)
-      
+
       // 如果token无效，清除所有存储
       if (error.status === 401) {
         console.log('initUser: Token is invalid, clearing storage...')
@@ -85,12 +89,12 @@ export const useAuthStore = defineStore('auth', () => {
     const urlParams = new URLSearchParams(window.location.search)
     const code = urlParams.get('code')
     const error = urlParams.get('error')
-    
+
     if (error) {
       console.error('GitHub OAuth error:', error)
       return false
     }
-    
+
     if (code) {
       isLoading.value = true
       try {
@@ -98,10 +102,10 @@ export const useAuthStore = defineStore('auth', () => {
         // 这里我们假设后端已经设置了token在cookie中
         // 我们需要从后端获取用户信息
         await initUser()
-        
+
         // 清除URL中的code参数
         window.history.replaceState({}, document.title, window.location.pathname)
-        
+
         return true
       } catch (error) {
         console.error('GitHub callback failed:', error)
@@ -110,7 +114,7 @@ export const useAuthStore = defineStore('auth', () => {
         isLoading.value = false
       }
     }
-    
+
     return false
   }
 
@@ -124,7 +128,7 @@ export const useAuthStore = defineStore('auth', () => {
     console.log('setToken: Setting new token:', newToken.substring(0, 20) + '...')
     token.value = newToken
     localStorage.setItem('token', newToken)
-    
+
     // 如果有用户数据，一并保存
     if (userData) {
       user.value = userData
@@ -132,7 +136,7 @@ export const useAuthStore = defineStore('auth', () => {
       console.log('setToken: User data saved to localStorage:', userData.username)
       return userData
     }
-    
+
     console.log('setToken: Token saved to localStorage, initializing user...')
     // 设置token后自动初始化用户（如果没有提供用户数据）
     const fetchedUser = await initUser()
@@ -158,10 +162,10 @@ export const useAuthStore = defineStore('auth', () => {
   // 初始化应用
   const initialize = async () => {
     console.log('useAuthStore: Initializing auth store...')
-    
+
     // 从localStorage加载token和user
     loadUserFromStorage()
-    
+
     // 如果已经有用户数据，不需要再次初始化
     if (user.value) {
       const currentUser = user.value as User | null
@@ -170,7 +174,7 @@ export const useAuthStore = defineStore('auth', () => {
       isInitialized.value = true
       return
     }
-    
+
     if (token.value) {
       // 如果有token但没有user，尝试获取用户信息
       console.log('useAuthStore: Token exists but no user, initializing...')
@@ -178,12 +182,12 @@ export const useAuthStore = defineStore('auth', () => {
     } else {
       console.log('useAuthStore: No token available')
     }
-    
+
     isInitialized.value = true
     const currentUser = user.value as User | null
     const username = currentUser ? currentUser.username : 'unknown'
-    console.log('useAuthStore: Auth store initialized', { 
-      hasToken: !!token.value, 
+    console.log('useAuthStore: Auth store initialized', {
+      hasToken: !!token.value,
       hasUser: !!user.value,
       user: username
     })
@@ -208,7 +212,7 @@ export const useAuthStore = defineStore('auth', () => {
 // 组合式函数
 export function useAuth() {
   const store = useAuthStore()
-  
+
   // 返回解包后的值，便于模板使用
   return {
     user: store.user,

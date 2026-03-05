@@ -182,7 +182,7 @@ const getStatusColor = (project: any) => {
   return 'info'
 }
 
-const getStatusText = (project: any) => {
+const getStatusText = (project: Project) => {
   if (project.is_archived) return '已归档'
   if (project.indexing_status === 'failed') return '索引失败'
   if (project.indexing_status === 'indexing') return '索引中'
@@ -207,11 +207,11 @@ const reindexProject = (projectId: string) => {
 }
 
 const editProject = (projectId: string) => {
-  router.push(`/add-project?edit=${projectId}&i_know_what_i_am_doing=true`)
+  router.push(`/add-project?edit=${projectId}`)
 }
 
 const deleteProject = async (projectId: string) => {
-  if (!confirm(`确定要删除这个项目(${projectId})吗？此操作不可撤销。`)) {
+  if (!confirm(`确定要删除这个项目(${projectId})的索引吗？此操作不可撤销。`)) {
     return
   }
 
@@ -221,7 +221,7 @@ const deleteProject = async (projectId: string) => {
     const index = projects.value.findIndex(p => p.id === projectId)
     if (index !== -1) {
       projects.value.splice(index, 1)
-      showSuccess('项目删除成功')
+      showSuccess('项目索引删除成功')
     }
   } catch (err: any) {
     console.error('Delete project error:', err)

@@ -3,11 +3,13 @@ import vue from '@vitejs/plugin-vue';
 import vuetify from 'vite-plugin-vuetify';
 import { fileURLToPath, URL } from 'node:url';
 import http from 'http';
+import vueDevTools from 'vite-plugin-vue-devtools'
 // https://vitejs.dev/config/
 export default defineConfig({
     plugins: [
         vue(),
         vuetify({ autoImport: true }),
+        vueDevTools()
     ],
     resolve: {
         alias: {
@@ -33,7 +35,7 @@ export default defineConfig({
     },
     build: {
         outDir: 'dist',
-        sourcemap: false,
+        ssourcemap: true,
         rollupOptions: {
             output: {
                 manualChunks: {

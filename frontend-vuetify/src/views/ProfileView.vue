@@ -34,61 +34,6 @@
                   </div>
                 </div>
               </div>
-
-              <!-- 用户信息表单 -->
-              <!-- <v-form @submit.prevent="updateProfile">
-                <v-row>
-                  <v-col cols="12" md="6">
-                    <v-text-field
-                      v-model="form.username"
-                      label="用户名"
-                      variant="outlined"
-                      :rules="[requiredRule]"
-                      class="mb-4"
-                    />
-                  </v-col>
-                  <v-col cols="12" md="6">
-                    <v-text-field
-                      v-model="form.email"
-                      label="邮箱地址"
-                      variant="outlined"
-                      :rules="[emailRule]"
-                      class="mb-4"
-                    />
-                  </v-col>
-                  <v-col cols="12">
-                    <v-textarea
-                      v-model="form.bio"
-                      label="个人简介"
-                      placeholder="介绍一下你自己..."
-                      variant="outlined"
-                      rows="3"
-                      class="mb-4"
-                    />
-                  </v-col>
-                  <v-col cols="12">
-                    <v-text-field
-                      v-model="form.website"
-                      label="个人网站"
-                      placeholder="https://example.com"
-                      variant="outlined"
-                      class="mb-4"
-                    />
-                  </v-col>
-                  <v-col cols="12">
-                    <div class="d-flex justify-end">
-                      <v-btn
-                        color="primary"
-                        type="submit"
-                        :loading="isUpdating"
-                        rounded="lg"
-                      >
-                        保存更改
-                      </v-btn>
-                    </div>
-                  </v-col>
-                </v-row>
-              </v-form> -->
             </v-card-text>
           </v-card>
 
@@ -229,10 +174,10 @@ const user = ref<User>({
 
 // 统计信息
 const stats = ref({
-  projects: 3,
-  totalStars: 19877,
-  followers: 128,
-  likes: 543
+  projects: 114514,
+  totalStars: 191,
+  followers: 98,
+  likes: 10
 })
 
 user.value = await authApi.getCurrentUser().then(res => res.data.user)

@@ -7,7 +7,7 @@
           虚拟歌手索引
         </h1>
         <p class="text-body-1 text-surface-variant mb-4">
-          发现、搜索、浏览全球虚拟歌手项目
+          发现、分享虚拟歌手项目
         </p>
         
         <!-- 紧凑搜索框 -->
@@ -262,10 +262,10 @@ const getStatusColor = (status: string) => {
 // 获取状态文本
 const getStatusText = (status: string) => {
   const texts: Record<string, string> = {
-    'success': '成功',
+    'success': '公开',
     'indexing': '索引中',
     'pending': '等待中',
-    'failed': '失败'
+    'failed': '索引失败'
   }
   return texts[status] || status
 }

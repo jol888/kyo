@@ -26,7 +26,7 @@ export const useUiStore = defineStore('ui', () => {
     // console.log('Notification shown:', notifications.value)
   }
 
-  const removeNotification = (id: number) => {
+  const removeNotification = (_id: number) => {
     // notifications.value.find(n => n.id === id)!.show = false
     setTimeout(() => {
       

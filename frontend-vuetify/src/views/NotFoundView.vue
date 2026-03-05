@@ -39,50 +39,9 @@
         </v-btn>
       </div>
 
-      <!-- 搜索建议 -->
-      <v-card class="mx-auto max-width-600 rounded-lg" color="surface">
-        <v-card-text class="pa-6">
-          <h3 class="text-h6 font-weight-medium mb-4">找不到页面？试试这些方法：</h3>
-          <v-list>
-            <v-list-item>
-              <template v-slot:prepend>
-                <v-icon icon="mdi-magnify" color="primary" />
-              </template>
-              <v-list-item-title class="text-body-1">
-                使用搜索功能查找内容
-              </v-list-item-title>
-            </v-list-item>
-            <v-list-item>
-              <template v-slot:prepend>
-                <v-icon icon="mdi-sitemap" color="secondary" />
-              </template>
-              <v-list-item-title class="text-body-1">
-                浏览网站地图
-              </v-list-item-title>
-            </v-list-item>
-            <v-list-item>
-              <template v-slot:prepend>
-                <v-icon icon="mdi-help-circle" color="success" />
-              </template>
-              <v-list-item-title class="text-body-1">
-                查看帮助文档
-              </v-list-item-title>
-            </v-list-item>
-            <v-list-item>
-              <template v-slot:prepend>
-                <v-icon icon="mdi-email" color="warning" />
-              </template>
-              <v-list-item-title class="text-body-1">
-                联系管理员获取帮助
-              </v-list-item-title>
-            </v-list-item>
-          </v-list>
-        </v-card-text>
-      </v-card>
-
       <!-- 热门链接 -->
       <div class="mt-12">
-        <h3 class="text-h6 font-weight-medium mb-4">热门页面</h3>
+        <h3 class="text-h6 font-weight-medium mb-4">你是否在找这些页面？</h3>
         <div class="d-flex flex-wrap gap-3 justify-center">
           <v-btn
             v-for="link in popularLinks"
