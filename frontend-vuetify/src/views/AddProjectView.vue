@@ -3,50 +3,105 @@
     <v-row justify="center">
       <v-col cols="12" md="8" lg="6">
         <!-- 页面标题 -->
-        <div class="text-center mb-8">
-          <h1 class="text-h3 font-weight-bold mb-2">添加新项目</h1>
-          <p class="text-body-1 text-surface-variant">
+        <div class="text-center mb-6 mb-md-8">
+          <h1 class="text-h4 text-md-h3 font-weight-bold mb-2">{{ route.query.edit ? '编辑项目' : '添加新项目' }}</h1>
+          <p class="text-body-2 text-md-body-1 text-surface-variant">
             分享你的虚拟歌手项目，让更多人发现和关注
           </p>
         </div>
 
         <!-- 项目表单 -->
-        <v-card class="pa-6 rounded-lg" color="surface">
+        <v-card class="pa-4 pa-md-6 rounded-lg" color="surface">
           <v-form @submit.prevent="handleSubmit">
             <!-- 项目名称 -->
-            <v-text-field v-model="form.name" label="项目名称" placeholder="例如：初音未来 V4X" variant="outlined"
-              :rules="[requiredRule]" class="mb-4" />
+            <v-text-field 
+              v-model="form.name" 
+              label="项目名称" 
+              placeholder="例如：初音未来 V4X" 
+              variant="outlined"
+              :rules="[requiredRule]" 
+              class="mb-3 mb-md-4" 
+              density="compact"
+            />
 
             <!-- 项目描述 -->
-            <v-textarea v-model="form.description" label="项目描述" placeholder="简要描述你的项目，包括功能、特点等" variant="outlined"
-              :rules="[requiredRule]" rows="3" class="mb-4" />
+            <v-textarea 
+              v-model="form.description" 
+              label="项目描述" 
+              placeholder="简要描述你的项目，包括功能、特点等" 
+              variant="outlined"
+              :rules="[requiredRule]" 
+              rows="3" 
+              class="mb-3 mb-md-4"
+              density="compact"
+            />
 
             <!-- GitHub仓库地址 -->
-            <v-text-field v-model="github_url" label="GitHub仓库地址" placeholder="https://github.com/username/repo"
-              variant="outlined" prepend-inner-icon="mdi-github" :rules="[githubUrlRule]" class="mb-4" />
+            <v-text-field 
+              v-model="github_url" 
+              label="GitHub仓库地址" 
+              placeholder="https://github.com/username/repo"
+              variant="outlined" 
+              prepend-inner-icon="mdi-github" 
+              :rules="[githubUrlRule]" 
+              class="mb-3 mb-md-4"
+              density="compact"
+            />
 
             <!-- GitHub主分支 -->
-            <v-text-field v-model="form.github_branch" label="GitHub主分支" value="main" placeholder="例如：main" variant="outlined"
-              :rules="[requiredRule]" class="mb-4" />
+            <v-text-field 
+              v-model="form.github_branch" 
+              label="GitHub主分支" 
+              value="main" 
+              placeholder="例如：main" 
+              variant="outlined"
+              :rules="[requiredRule]" 
+              class="mb-3 mb-md-4"
+              density="compact"
+            />
 
-            <v-checkbox label="公开项目" v-model="form.is_public"></v-checkbox>
+            <!-- 公开项目选项 -->
+            <v-checkbox 
+              label="公开项目" 
+              v-model="form.is_public"
+              density="compact"
+              class="mb-4 mb-md-6"
+            ></v-checkbox>
 
             <!-- 表单操作 -->
-            <div class="d-flex justify-space-between">
-              <v-btn color="secondary" variant="outlined" @click="cancel" rounded="lg">
+            <div class="d-flex flex-column flex-md-row justify-space-between gap-3">
+              <v-btn 
+                color="secondary" 
+                variant="outlined" 
+                @click="cancel" 
+                rounded="lg"
+                block
+                class="mb-2 mb-md-0"
+              >
                 取消
               </v-btn>
-              <v-btn color="primary" type="submit" :loading="isSubmitting" rounded="lg">
-                提交项目
+              <v-btn 
+                color="primary" 
+                type="submit" 
+                :loading="isSubmitting" 
+                rounded="lg"
+                block
+              >
+                {{ route.query.edit ? '更新项目' : '提交项目' }}
               </v-btn>
             </div>
           </v-form>
         </v-card>
 
         <!-- 提示信息 -->
-        <v-card class="mt-6 pa-4 rounded-lg" :color="repo_error ? 'red' : 'green'">
-          <v-card-title> 错误 </v-card-title>
-          <v-card-text style="white-space: pre-wrap;">
+        <v-card 
+          v-if="repo_error" 
+          class="mt-4 mt-md-6 pa-3 pa-md-4 rounded-lg" 
+          :color="repo_error ? 'red' : 'green'"
+          variant="outlined"
+        >
+          <v-card-title class="text-h6 pa-0 mb-2">验证信息</v-card-title>
+          <v-card-text class="pa-0 text-caption text-md-body-2" style="white-space: pre-wrap;">
             {{ repo_error || '无错误信息' }}
           </v-card-text>
         </v-card>
@@ -189,5 +244,50 @@ const cancel = () => {
 
 .cursor-pointer {
   cursor: pointer;
+}
+
+/* 移动端优化 */
+@media (max-width: 600px) {
+  .add-project-view {
+    padding-top: 8px;
+  }
+  
+  /* 表单卡片优化 */
+  .v-card.pa-4 {
+    padding: 16px !important;
+    border-radius: 12px;
+  }
+  
+  /* 表单字段优化 */
+  .v-text-field,
+  .v-textarea {
+    margin-bottom: 16px !important;
+  }
+  
+  /* 复选框优化 */
+  .v-checkbox {
+    margin-bottom: 20px !important;
+  }
+  
+  /* 按钮优化 */
+  .v-btn {
+    min-height: 44px;
+    font-size: 0.875rem;
+  }
+  
+  /* 提示信息卡片优化 */
+  .v-card.pa-3 {
+    padding: 12px !important;
+  }
+  
+  .v-card.pa-3 .v-card-title {
+    font-size: 1rem !important;
+    margin-bottom: 8px;
+  }
+  
+  .v-card.pa-3 .v-card-text {
+    font-size: 0.75rem !important;
+    line-height: 1.4;
+  }
 }
 </style>

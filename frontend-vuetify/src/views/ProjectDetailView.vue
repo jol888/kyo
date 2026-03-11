@@ -1,41 +1,57 @@
 <template>
   <div class="project-detail-view">
     <!-- 项目头部信息 -->
-    <v-container class="py-6">
+    <v-container class="py-4 py-md-6">
       <div class="project-header">
-        <div class="d-flex justify-space-between align-start mb-4">
-          <div>
-            <h1 class="text-h3 font-weight-bold mb-2">{{ data.project.name }}</h1>
-            <p class="text-body-1 text-surface-variant mb-4">{{ data.project.description }}</p>
+        <!-- 移动端：垂直布局 -->
+        <div class="d-md-flex justify-space-between align-start mb-4">
+          <div class="mb-4 mb-md-0">
+            <h1 class="text-h4 text-md-h3 font-weight-bold mb-2">{{ data.project.name }}</h1>
+            <p class="text-body-2 text-md-body-1 text-surface-variant mb-4">{{ data.project.description }}</p>
 
-            <div class="d-flex flex-wrap ga-3 align-center mb-4">
-              <v-chip :color="getTypeColor(data.project.vocaloid_yaml.vocab_type)" label>
+            <!-- 项目标签信息 -->
+            <div class="d-flex flex-wrap align-center mb-4 gap-2">
+              <v-chip :color="getTypeColor(data.project.vocaloid_yaml.vocab_type)" size="small" label>
                 {{ data.project.vocaloid_yaml.vocab_type }}
               </v-chip>
-              <v-divider vertical thickness="2"></v-divider>
-              <div class="d-flex align-center">
-                <v-icon icon="mdi-heart" color="warning" class="mr-1" />
-                <span class="text-h6 font-weight-bold">{{ formatNumber(data.project.like_count) }}</span>
+              
+              <!-- 移动端：垂直分隔 -->
+              <div class="d-none d-md-flex align-center">
+                <v-divider vertical thickness="2" class="mx-2"></v-divider>
               </div>
-              <v-divider vertical thickness="2"></v-divider>
+              
               <div class="d-flex align-center">
-                <v-icon icon="mdi-translate" color="secondary" class="mr-1" />
-                <span class="text-body-1">{{ data.project.vocaloid_yaml.languages.join(', ') }}</span>
+                <v-icon icon="mdi-heart" color="warning" size="small" class="mr-1" />
+                <span class="text-body-2 text-md-h6 font-weight-bold">{{ formatNumber(data.project.like_count) }}</span>
               </div>
-              <v-divider vertical thickness="2"></v-divider>
+              
+              <div class="d-none d-md-flex align-center">
+                <v-divider vertical thickness="2" class="mx-2"></v-divider>
+              </div>
+              
               <div class="d-flex align-center">
-                <v-icon icon="mdi-license" color="success" class="mr-1" />
-                <span class="text-body-1">{{ data.project.vocaloid_yaml.license.type }}</span>
+                <v-icon icon="mdi-translate" color="secondary" size="small" class="mr-1" />
+                <span class="text-caption text-md-body-1">{{ data.project.vocaloid_yaml.languages.join(', ') }}</span>
+              </div>
+              
+              <div class="d-none d-md-flex align-center">
+                <v-divider vertical thickness="2" class="mx-2"></v-divider>
+              </div>
+              
+              <div class="d-flex align-center">
+                <v-icon icon="mdi-license" color="success" size="small" class="mr-1" />
+                <span class="text-caption text-md-body-1">{{ data.project.vocaloid_yaml.license.type }}</span>
               </div>
             </div>
           </div>
 
-          <div class="d-flex flex-column gap-2">
-            <v-btn color="primary" size="small" variant="outlined" @click="openGitHub">
+          <!-- 操作按钮 -->
+          <div class="d-flex flex-column flex-md-row gap-2">
+            <v-btn color="primary" size="small" variant="outlined" @click="openGitHub" block class="mb-2 mb-md-0">
               <v-icon icon="mdi-github" class="mr-2" />
               访问GitHub
             </v-btn>
-            <v-btn color="secondary" size="small" variant="text" @click="copyGitHubUrl">
+            <v-btn color="secondary" size="small" variant="text" @click="copyGitHubUrl" block>
               <v-icon icon="mdi-content-copy" class="mr-2" />
               复制链接
             </v-btn>
@@ -46,6 +62,42 @@
 
     <!-- 项目内容区域 -->
     <v-container>
+      <!-- 移动端：右侧信息卡片放在顶部 -->
+      <div class="d-md-none mb-6">
+        <v-row>
+          <!-- 下载最新版本 -->
+          <v-col cols="12" v-if="latestVersion">
+            <div class="info-card mb-4">
+              <div class="d-flex align-center mb-3">
+                <v-icon icon="mdi-download" color="primary" class="mr-2" />
+                <h3 class="text-h6 font-weight-bold">下载最新版本</h3>
+              </div>
+
+              <div class="mb-4">
+                <div class="d-flex justify-space-between align-center mb-2">
+                  <span class="text-body-2 text-surface-variant">版本</span>
+                  <span class="text-body-1 font-weight-medium">{{ latestVersion.tag_name }}</span>
+                </div>
+                <div class="d-flex justify-space-between align-center mb-2">
+                  <span class="text-body-2 text-surface-variant">文件大小</span>
+                  <span class="text-body-1 font-weight-medium">{{ formatFileSize(latestVersion.model_asset_size) }}</span>
+                </div>
+                <div class="d-flex justify-space-between align-center mb-4">
+                  <span class="text-body-2 text-surface-variant">更新日期</span>
+                  <span class="text-body-1 font-weight-medium">{{ formatVersionDate(latestVersion.published_at) }}</span>
+                </div>
+
+                <v-btn color="primary" block size="large"
+                  @click="downloadFile(latestVersion.model_asset_url || '', `${data.project.name}-${latestVersion.tag_name}.zip`)">
+                  <v-icon icon="mdi-download" class="mr-2" />
+                  下载ZIP文件
+                </v-btn>
+              </div>
+            </div>
+          </v-col>
+        </v-row>
+      </div>
+      
       <v-row>
         <!-- 左侧：详细描述和内容 -->
         <v-col cols="12" md="8">
@@ -61,32 +113,34 @@
 
         <!-- 右侧：核心功能和项目信息 -->
         <v-col cols="12" md="4">
-          <!-- 下载最新版本 -->
-          <div class="info-card mb-4" v-if="latestVersion">
-            <div class="d-flex align-center mb-3">
-              <v-icon icon="mdi-download" color="primary" class="mr-2" />
-              <h3 class="text-h6 font-weight-bold">下载最新版本</h3>
-            </div>
-
-            <div class="mb-4">
-              <div class="d-flex justify-space-between align-center mb-2">
-                <span class="text-body-2 text-surface-variant">版本</span>
-                <span class="text-body-1 font-weight-medium">{{ latestVersion.tag_name }}</span>
-              </div>
-              <div class="d-flex justify-space-between align-center mb-2">
-                <span class="text-body-2 text-surface-variant">文件大小</span>
-                <span class="text-body-1 font-weight-medium">{{ formatFileSize(latestVersion.model_asset_size) }}</span>
-              </div>
-              <div class="d-flex justify-space-between align-center mb-4">
-                <span class="text-body-2 text-surface-variant">更新日期</span>
-                <span class="text-body-1 font-weight-medium">{{ formatVersionDate(latestVersion.published_at) }}</span>
+          <!-- 桌面端：下载最新版本 -->
+          <div class="d-none d-md-block">
+            <div class="info-card mb-4" v-if="latestVersion">
+              <div class="d-flex align-center mb-3">
+                <v-icon icon="mdi-download" color="primary" class="mr-2" />
+                <h3 class="text-h6 font-weight-bold">下载最新版本</h3>
               </div>
 
-              <v-btn color="primary" block size="large"
-                @click="downloadFile(latestVersion.model_asset_url || '', `${data.project.name}-${latestVersion.tag_name}.zip`)">
-                <v-icon icon="mdi-download" class="mr-2" />
-                下载ZIP文件
-              </v-btn>
+              <div class="mb-4">
+                <div class="d-flex justify-space-between align-center mb-2">
+                  <span class="text-body-2 text-surface-variant">版本</span>
+                  <span class="text-body-1 font-weight-medium">{{ latestVersion.tag_name }}</span>
+                </div>
+                <div class="d-flex justify-space-between align-center mb-2">
+                  <span class="text-body-2 text-surface-variant">文件大小</span>
+                  <span class="text-body-1 font-weight-medium">{{ formatFileSize(latestVersion.model_asset_size) }}</span>
+                </div>
+                <div class="d-flex justify-space-between align-center mb-4">
+                  <span class="text-body-2 text-surface-variant">更新日期</span>
+                  <span class="text-body-1 font-weight-medium">{{ formatVersionDate(latestVersion.published_at) }}</span>
+                </div>
+
+                <v-btn color="primary" block size="large"
+                  @click="downloadFile(latestVersion.model_asset_url || '', `${data.project.name}-${latestVersion.tag_name}.zip`)">
+                  <v-icon icon="mdi-download" class="mr-2" />
+                  下载ZIP文件
+                </v-btn>
+              </div>
             </div>
           </div>
 
@@ -474,6 +528,7 @@ onMounted(() => {
 
 .line-clamp-2 {
   display: -webkit-box;
+  line-clamp: 2;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
@@ -517,7 +572,6 @@ onMounted(() => {
 
 /* 响应式设计 */
 @media (max-width: 960px) {
-
   .content-section,
   .info-card,
   .related-project,
@@ -534,29 +588,62 @@ onMounted(() => {
   }
 }
 
+/* 移动端优化 */
 @media (max-width: 600px) {
-  .related-projects {
-    grid-template-columns: 1fr;
+  .project-detail-view {
+    padding-top: 8px;
   }
 
   .project-header {
-    flex-direction: column;
-    gap: 16px;
+    padding-bottom: 12px;
+  }
+  
+  /* 卡片内边距优化 */
+  .content-section,
+  .info-card {
+    padding: 16px !important;
+    border-radius: 12px;
+  }
+  
+  /* 音频播放器优化 */
+  .audio-player {
+    padding: 12px !important;
   }
 
-  .project-header>div:first-child {
-    width: 100%;
+  /* 音频播放器控件优化 */
+  .audio-player .d-flex.align-center {
+    flex-wrap: wrap;
+    gap: 8px;
   }
-
-  .project-header>div:last-child {
-    width: 100%;
-    flex-direction: row;
-    justify-content: flex-start;
+  
+  .audio-player .flex-grow-1 {
+    min-width: 100%;
+    order: 2;
+    margin-top: 8px;
   }
-
+  
+  .audio-player .v-btn {
+    order: 1;
+  }
+  
+  .audio-player span {
+    order: 3;
+    min-width: 100%;
+    text-align: center;
+    margin-top: 8px;
+  }
+  
+  /* 列表项优化 */
+  .v-list-item {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  
+  /* 版本历史优化 */
   .version-item {
     flex-direction: column;
     gap: 12px;
+    padding: 12px !important;
   }
 
   .version-item>div:first-child {
@@ -566,6 +653,28 @@ onMounted(() => {
   .version-item>div:last-child {
     width: 100%;
     text-align: left;
+  }
+  
+  /* 按钮优化 */
+  .v-btn {
+    min-height: 40px;
+  }
+  
+  /* 创建者头像优化 */
+  .info-card .v-avatar {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  
+  /* 标签间距优化 */
+  .gap-2 {
+    gap: 8px;
+  }
+  
+  /* 相关项目网格优化 */
+  .related-projects {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 }
 </style>

@@ -84,7 +84,7 @@
       </div>
     </v-container>
 
-    <!-- 项目表格区域 -->
+    <!-- 项目列表区域 -->
     <v-container>
       <!-- 加载状态 -->
       <div v-if="isLoading" class="text-center py-8">
@@ -104,87 +104,170 @@
         </v-btn>
       </div>
 
-      <!-- 项目表格 -->
-      <div v-else class="project-table">
-        <!-- 表格头部 -->
-        <div class="table-header">
-          <div class="table-row">
-            <div class="table-cell name-cell">项目名称</div>
-            <div class="table-cell creator-cell">创建者</div>
-            <div class="table-cell tags-cell">标签</div>
-            <div class="table-cell views-cell">浏览</div>
-            <div class="table-cell likes-cell">收藏</div>
-            <div class="table-cell versions-cell">版本</div>
-            <div class="table-cell status-cell">状态</div>
-            <div class="table-cell date-cell">更新时间</div>
-            <div class="table-cell action-cell"></div>
+      <!-- 项目卡片列表（移动端优先） -->
+      <div v-else>
+        <!-- 桌面端表格视图 -->
+        <div class="d-none d-md-block">
+          <div class="project-table">
+            <!-- 表格头部 -->
+            <div class="table-header">
+              <div class="table-row">
+                <div class="table-cell name-cell">项目名称</div>
+                <div class="table-cell creator-cell">创建者</div>
+                <div class="table-cell tags-cell">标签</div>
+                <div class="table-cell views-cell">浏览</div>
+                <div class="table-cell likes-cell">收藏</div>
+                <div class="table-cell versions-cell">版本</div>
+                <div class="table-cell status-cell">状态</div>
+                <div class="table-cell date-cell">更新时间</div>
+                <div class="table-cell action-cell"></div>
+              </div>
+            </div>
+
+            <!-- 表格内容 -->
+            <div class="table-body">
+              <div 
+                v-for="project in projects" 
+                :key="project.id" 
+                class="table-row clickable"
+                @click="navigateToProject(project.id)"
+              >
+                <div class="table-cell name-cell">
+                  <div class="project-name">{{ project.name }}</div>
+                  <div class="project-description text-caption text-surface-variant">
+                    {{ project.description }}
+                  </div>
+                </div>
+                <div class="table-cell creator-cell">
+                  <div class="d-flex align-center">
+                    <v-avatar size="24" :image="project.creator_avatar" class="mr-2" />
+                    <span class="text-caption">{{ project.creator_username }}</span>
+                  </div>
+                </div>
+                <div class="table-cell tags-cell">
+                  <div class="d-flex flex-wrap gap-1">
+                    <v-chip 
+                      v-for="tag in getProjectTags(project)" 
+                      :key="tag"
+                      size="x-small"
+                      color="surface-variant"
+                      variant="outlined"
+                    >
+                      {{ tag }}
+                    </v-chip>
+                  </div>
+                </div>
+                <div class="table-cell views-cell">
+                  <div class="d-flex align-center">
+                    <v-icon icon="mdi-eye" size="14" color="surface-variant" class="mr-1" />
+                    <span class="text-caption">{{ formatNumber(project.view_count) }}</span>
+                  </div>
+                </div>
+                <div class="table-cell likes-cell">
+                  <div class="d-flex align-center">
+                    <v-icon icon="mdi-heart" size="14" color="error" class="mr-1" />
+                    <span class="text-caption">{{ formatNumber(project.like_count) }}</span>
+                  </div>
+                </div>
+                <div class="table-cell versions-cell">
+                  <span class="text-caption">{{ project.version_count }}</span>
+                </div>
+                <div class="table-cell status-cell">
+                  <v-chip 
+                    size="x-small" 
+                    :color="getStatusColor(project.indexing_status)"
+                    variant="flat"
+                  >
+                    {{ getStatusText(project.indexing_status) }}
+                  </v-chip>
+                </div>
+                <div class="table-cell date-cell">
+                  <span class="text-caption">{{ formatDate(project.updated_at) }}</span>
+                </div>
+                <div class="table-cell action-cell">
+                  <v-icon icon="mdi-chevron-right" color="surface-variant" size="18" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- 表格内容 -->
-        <div class="table-body">
-          <div 
-            v-for="project in projects" 
-            :key="project.id" 
-            class="table-row clickable"
-            @click="navigateToProject(project.id)"
-          >
-            <div class="table-cell name-cell">
-              <div class="project-name">{{ project.name }}</div>
-              <div class="project-description text-caption text-surface-variant">
-                {{ project.description }}
-              </div>
-            </div>
-            <div class="table-cell creator-cell">
-              <div class="d-flex align-center">
-                <v-avatar size="24" :image="project.creator_avatar" class="mr-2" />
-                <span class="text-caption">{{ project.creator_username }}</span>
-              </div>
-            </div>
-            <div class="table-cell tags-cell">
-              <div class="d-flex flex-wrap gap-1">
-                <v-chip 
-                  v-for="tag in getProjectTags(project)" 
-                  :key="tag"
-                  size="x-small"
-                  color="surface-variant"
-                  variant="outlined"
-                >
-                  {{ tag }}
-                </v-chip>
-              </div>
-            </div>
-            <div class="table-cell views-cell">
-              <div class="d-flex align-center">
-                <v-icon icon="mdi-eye" size="14" color="surface-variant" class="mr-1" />
-                <span class="text-caption">{{ formatNumber(project.view_count) }}</span>
-              </div>
-            </div>
-            <div class="table-cell likes-cell">
-              <div class="d-flex align-center">
-                <v-icon icon="mdi-heart" size="14" color="error" class="mr-1" />
-                <span class="text-caption">{{ formatNumber(project.like_count) }}</span>
-              </div>
-            </div>
-            <div class="table-cell versions-cell">
-              <span class="text-caption">{{ project.version_count }}</span>
-            </div>
-            <div class="table-cell status-cell">
-              <v-chip 
-                size="x-small" 
-                :color="getStatusColor(project.indexing_status)"
-                variant="flat"
+        <!-- 移动端卡片视图 -->
+        <div class="d-md-none">
+          <v-row>
+            <v-col 
+              v-for="project in projects" 
+              :key="project.id" 
+              cols="12"
+            >
+              <v-card 
+                class="project-card clickable"
+                @click="navigateToProject(project.id)"
+                variant="outlined"
               >
-                {{ getStatusText(project.indexing_status) }}
-              </v-chip>
-            </div>
-            <div class="table-cell date-cell">
-              <span class="text-caption">{{ formatDate(project.updated_at) }}</span>
-            </div>
-            <div class="table-cell action-cell">
-              <v-icon icon="mdi-chevron-right" color="surface-variant" size="18" />
-            </div>
-          </div>
+                <v-card-item>
+                  <!-- 项目头部 -->
+                  <div class="d-flex justify-space-between align-start mb-3">
+                    <div class="flex-grow-1">
+                      <v-card-title class="text-h6 font-weight-bold pa-0 mb-1">
+                        {{ project.name }}
+                      </v-card-title>
+                      <v-card-subtitle class="pa-0 text-caption text-surface-variant line-clamp-2">
+                        {{ project.description }}
+                      </v-card-subtitle>
+                    </div>
+                    <v-chip 
+                      size="small" 
+                      :color="getStatusColor(project.indexing_status)"
+                      variant="flat"
+                      class="ml-2"
+                    >
+                      {{ getStatusText(project.indexing_status) }}
+                    </v-chip>
+                  </div>
+
+                  <!-- 创建者信息 -->
+                  <div class="d-flex align-center mb-3">
+                    <v-avatar size="32" :image="project.creator_avatar" class="mr-2" />
+                    <div>
+                      <div class="text-caption font-weight-medium">{{ project.creator_username }}</div>
+                      <div class="text-caption text-surface-variant">{{ formatDate(project.updated_at) }}</div>
+                    </div>
+                  </div>
+
+                  <!-- 标签 -->
+                  <div class="d-flex flex-wrap gap-1 mb-3">
+                    <v-chip 
+                      v-for="tag in getProjectTags(project)" 
+                      :key="tag"
+                      size="x-small"
+                      color="surface-variant"
+                      variant="outlined"
+                    >
+                      {{ tag }}
+                    </v-chip>
+                  </div>
+
+                  <!-- 统计信息 -->
+                  <div class="d-flex justify-space-between align-center">
+                    <div class="d-flex align-center">
+                      <v-icon icon="mdi-eye" size="16" color="surface-variant" class="mr-1" />
+                      <span class="text-caption">{{ formatNumber(project.view_count) }}</span>
+                    </div>
+                    <div class="d-flex align-center">
+                      <v-icon icon="mdi-heart" size="16" color="error" class="mr-1" />
+                      <span class="text-caption">{{ formatNumber(project.like_count) }}</span>
+                    </div>
+                    <div class="d-flex align-center">
+                      <v-icon icon="mdi-package-variant" size="16" color="surface-variant" class="mr-1" />
+                      <span class="text-caption">{{ project.version_count }} 版本</span>
+                    </div>
+                    <v-icon icon="mdi-chevron-right" color="surface-variant" size="18" />
+                  </div>
+                </v-card-item>
+              </v-card>
+            </v-col>
+          </v-row>
         </div>
       </div>
 
@@ -455,8 +538,13 @@ onMounted(() => {
   font-size: 0.8125rem;
   line-height: 1.4;
   display: -webkit-box;
+  display: -moz-box;
+  display: box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
+  -moz-box-orient: vertical;
+  box-orient: vertical;
   overflow: hidden;
 }
 
@@ -478,6 +566,33 @@ onMounted(() => {
 
 .gap-1 {
   gap: 4px;
+}
+
+/* 移动端卡片样式 */
+.project-card {
+  transition: all 0.2s ease;
+  border-radius: 12px;
+}
+
+.project-card.clickable {
+  cursor: pointer;
+}
+
+.project-card.clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  display: -moz-box;
+  display: box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  -moz-box-orient: vertical;
+  box-orient: vertical;
+  overflow: hidden;
 }
 
 /* 响应式设计 */
@@ -502,44 +617,66 @@ onMounted(() => {
   }
 }
 
+/* 移动端优化 */
 @media (max-width: 600px) {
-  .table-row {
-    grid-template-columns: 1fr;
+  .home-view {
+    padding-top: 8px;
+  }
+  
+  .filter-bar {
+    padding: 12px !important;
+  }
+  
+  /* 筛选区域移动端优化 */
+  .filter-bar .v-row {
+    gap: 12px;
+  }
+  
+  .filter-bar .v-col {
+    padding: 0 !important;
+  }
+  
+  /* 统计信息移动端优化 */
+  .filter-bar .d-flex.justify-space-between {
+    flex-direction: column;
     gap: 8px;
-    padding: 16px;
+    align-items: flex-start;
   }
   
-  .table-header {
-    display: none;
+  /* 分页移动端优化 */
+  .v-pagination {
+    --v-pagination-item-size: 36px;
+    --v-pagination-density: compact;
   }
   
-  .table-cell {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 4px 0;
+  /* 卡片间距优化 */
+  .d-md-none .v-row {
+    gap: 12px;
   }
   
-  .table-cell::before {
-    content: attr(data-label);
-    font-weight: 600;
-    color: rgba(0, 0, 0, 0.6);
-    margin-right: 16px;
+  .d-md-none .v-col {
+    padding: 0 !important;
+  }
+  
+  /* 卡片内边距优化 */
+  .project-card .v-card-item {
+    padding: 16px !important;
+  }
+  
+  /* 卡片标题优化 */
+  .project-card .v-card-title {
+    font-size: 1rem !important;
+  }
+  
+  /* 统计信息图标优化 */
+  .project-card .d-flex.justify-space-between {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  .project-card .d-flex.justify-space-between > div {
+    flex: 1;
     min-width: 80px;
-  }
-  
-  .name-cell::before { content: "项目名称"; }
-  .creator-cell::before { content: "创建者"; }
-  .tags-cell::before { content: "标签"; }
-  .views-cell::before { content: "浏览"; }
-  .likes-cell::before { content: "收藏"; }
-  .versions-cell::before { content: "版本"; }
-  .status-cell::before { content: "状态"; }
-  .date-cell::before { content: "更新时间"; }
-  .action-cell::before { content: ""; }
-  
-  .action-cell {
-    justify-content: flex-end;
   }
 }
 </style>
