@@ -6,8 +6,8 @@ services:
     container_name: vocaloid-postgres
     environment:
       POSTGRES_DB: vocaloid_index
-      POSTGRES_USER: ${POSTGRES_USER:-postgres}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
     ports:
       - "5432:5432"
     volumes:
@@ -44,7 +44,7 @@ services:
         condition: service_healthy
     environment:
       - NODE_ENV=production
-      - DATABASE_URL=postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-password}@postgres:5432/vocaloid_index?sslmode=disable
+      - DATABASE_URL=postgresql://postgres:password@postgres:5432/vocaloid_index?sslmode=disable
       - REDIS_URL=redis://redis:6379
       - FRONTEND_URL=http://lkyo.top:8080
       - GITHUB_CALLBACK_URL=http://lkyo.top:8080/api/auth/github/callback
